@@ -57,5 +57,16 @@ Not covered by either test: user namespaces created through `clone`/`clone3`.
 One trial. **Inference:** seccomp rejects the call before the hooked kernel function runs, while
 Falco's tracepoint on syscall exit still fires. To do: repeat, and try a tracepoint-based TracingPolicy.
 
+## H4 repeat: 10 blocked attempts
+`oer-restricted/hostusers`, 10 runs of `unshare -U true`, 2 s apart. Counted on one agent of each sensor.
+
+| Measure | Result |
+|---|---|
+| attempts refused by the pod | 10 / 10 |
+| Falco alerts with `res=EPERM` | 10 / 10 (`falco-p7p5p`) |
+| Tetragon `oer-userns-unshare` `NPOST` | 1 before, 1 after: 0 / 10 (`tetragon-qhg9l`) |
+
+Control with allowed attempts: pending.
+
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
