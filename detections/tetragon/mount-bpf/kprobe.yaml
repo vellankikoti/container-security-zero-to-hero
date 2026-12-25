@@ -1,0 +1,21 @@
+# Syscall kprobes: see a call only if it reaches the kernel function.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: oer-mb-kprobe
+spec:
+  kprobes:
+  - call: "sys_mount"
+    syscall: true
+    selectors:
+    - matchNamespaces:
+      - namespace: Pid
+        operator: NotIn
+        values: ["host_ns"]
+  - call: "sys_bpf"
+    syscall: true
+    selectors:
+    - matchNamespaces:
+      - namespace: Pid
+        operator: NotIn
+        values: ["host_ns"]

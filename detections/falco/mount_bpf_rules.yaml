@@ -1,0 +1,12 @@
+# Lab rules: report mount and bpf calls from containers that returned EPERM.
+- rule: OER Refused mount from container
+  desc: mount returned EPERM inside a container
+  condition: evt.type=mount and container.id != host and evt.rawres=-1
+  output: "refused mount (res=%evt.res cid=%container.id)"
+  priority: NOTICE
+
+- rule: OER Refused bpf from container
+  desc: bpf returned EPERM inside a container
+  condition: evt.type=bpf and container.id != host and evt.rawres=-1
+  output: "refused bpf (res=%evt.res cid=%container.id)"
+  priority: NOTICE

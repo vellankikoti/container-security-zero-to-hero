@@ -47,3 +47,12 @@ The exit path can still call `trace_sys_exit`. The entry-side blindness is alrea
 One syscall, one kernel. The exit policy has no access to arguments, so it reports any refused `unshare`.
 
 **Done when:** you have filled both "not run" cells and can explain the result to a colleague.
+
+## Step 3: mount and bpf (NOT YET RUN on a cluster)
+```bash
+./labs/setup-detection.sh      # fresh playground only
+./labs/mount-bpf.sh
+```
+Both pods are refused with `EPERM`: one by seccomp, one by the kernel's capability check.
+The prediction is in [notes/lab05.md](../notes/lab05.md). If a line shows all zeros, check the
+policies are `enabled` before believing it.

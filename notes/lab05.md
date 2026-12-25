@@ -91,5 +91,14 @@ attempts from `oer-open/seccomp-only`.
 **Result (measured, second cluster):** prediction held. Refused attempts: exit policy 10, kprobe
 policy 0, Falco 10. Allowed attempts: exit policy 0, kprobe policy 10, Falco 10.
 
+## H6: does the blind spot extend to mount and bpf? (prediction written before the test)
+Both pods get `EPERM` for both calls (checked in Docker), from seccomp or from the capability check.
+
+| 10 calls each | pod without seccomp | pod with RuntimeDefault |
+|---|---|---|
+| syscall kprobe | 10 | **0** |
+| `sys_exit` tracepoint | 10 | 10 |
+| Falco | 10 | 10 |
+
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
