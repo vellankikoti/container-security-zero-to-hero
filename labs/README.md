@@ -12,8 +12,8 @@ cd oci-escape-research && ./labs/preflight.sh
 | [1 Linux kernel isolation](01-linux-kernel.md) | Ubuntu | yes, in a different VM |
 | [2 Docker security](02-docker.md) | Ubuntu with Docker | yes, in a different VM |
 | [3 What runc does](03-runc-lifecycle.md) | Ubuntu with Docker | yes, in a different VM |
-| [4 Kubernetes isolation](04-kubernetes.md) | Kubernetes | **no** |
-| [5 Detection: Falco and Tetragon](05-detection.md) | Kubernetes | **no** |
+| [4 Kubernetes isolation](04-kubernetes.md) | Kubernetes | yes, iximuz, kernel 6.1 |
+| [5 Detection: Falco and Tetragon](05-detection.md) | Kubernetes | yes, iximuz, kernel 6.1 |
 
 **Rules for shared platforms**
 - Only the harmless probes in these labs, only inside your own playground. No exploit code, no scanning, check the platform's terms.

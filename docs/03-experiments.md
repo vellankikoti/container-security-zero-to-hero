@@ -34,14 +34,14 @@ This lab's runc 1.5.3 is inside the upstream affected range for CVE-2026-151720;
 Docker and containerd do not use the vulnerable option.
 
 ## Not yet run
-All Kubernetes manifests; all detection rules against live events; latency and false positives;
-any vulnerability validation.
+Latency and false-positive measurement; any vulnerability validation. Kubernetes and detection results
+from the iximuz cluster are in [notes](../notes/).
 
 ## Hypotheses
 - H1 userns reduces impact for more classes than any other single control. Caveat: for 52881 the advisory names rootless runc, not userns.
 - H2 Restricted does not stop setup-phase bugs.
 - H3 behaviour rules survive exploit variation better than CVE signatures.
-- H4 Tetragon syscall kprobes do not see calls that seccomp rejects, while syscall tracepoints may see some. Test with the userns triggers.
+- H4 Tetragon syscall kprobes do not see calls that seccomp rejects, while syscall tracepoints may see some. **Kprobe half supported by one trial** ([notes/lab05.md](../notes/lab05.md)); Falco saw the attempt.
 
 ## Validating vulnerabilities safely
 Compare version and package changelog, then observe the fix behaviour with upstream's own regression

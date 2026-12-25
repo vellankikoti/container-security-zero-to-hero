@@ -1,4 +1,4 @@
-# Lab 5: detection with Falco and Tetragon (Falco partly tested; Tetragon not tested)
+# Lab 5: detection with Falco and Tetragon (tested on kernel 6.1; see notes/lab05.md)
 
 **Objective:** find out which harmless probes each tool sees. Needs Helm and a kernel that allows eBPF.
 Do one tool at a time. Run lab 4's `kubectl apply` first.

@@ -48,5 +48,14 @@ and `symlink`.
 
 Not covered by either test: user namespaces created through `clone`/`clone3`.
 
+## H4: an attempt blocked by seccomp (restricted pod, `unshare -U`)
+| Sensor | Result |
+|---|---|
+| Falco | 3 alerts (one event, three agents) |
+| Tetragon syscall kprobe | nothing new (`NPOST` stayed 1) |
+
+One trial. **Inference:** seccomp rejects the call before the hooked kernel function runs, while
+Falco's tracepoint on syscall exit still fires. To do: repeat, and try a tracepoint-based TracingPolicy.
+
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
