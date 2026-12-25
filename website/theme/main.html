@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page and not page.is_homepage %}{{ page.title }} · {% endif %}{{ config.site_name }}</title>
+<meta name="description" content="{{ (page.meta.lede if page and page.meta.lede else config.site_description) }}">
+<link rel="icon" href="{{ 'assets/icons/kubernetes.svg'|url }}">
+<link rel="preload" href="{{ 'assets/fonts/geist.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ 'stylesheets/site.css'|url }}">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+{% set home = page and page.is_homepage %}
+{% set lessons = [] %}{% for item in nav %}{% if item.title == 'Lessons' %}{% for l in item.children %}{% set _ = lessons.append(l) %}{% endfor %}{% endif %}{% endfor %}
+<body class="{{ 'home' if home else 'doc' }}" data-base="{{ base_url }}">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="{{ ''|url or './' }}"><span class="mark"></span><span>Container Security <b>Zero to Hero</b></span></a>
+    <nav aria-label="Main">
+      <a href="{{ 'lessons/00-setup/'|url }}">Set up</a>
+      <a href="{{ 'lessons/01-journey/'|url }}">Lessons</a>
+      <a href="{{ 'reference/findings/'|url }}">Findings</a>
+      <a href="{{ config.repo_url }}">GitHub</a>
+    </nav>
+    <button class="search" type="button" data-search><span>Search</span><kbd>/</kbd></button>
+    <button class="round" type="button" data-theme-toggle aria-label="Switch colour theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg></button>
+  </div>
+</header>
+
+{% if home %}
+<main id="content">
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Container security, visually · real clusters, real output</p>
+        <h1>Watch the walls <em>work</em>.</h1>
+        <p class="lede">Follow a container from your keyboard to the Linux kernel. Push on every wall, then find out which alarm heard you.</p>
+        <p class="cta"><a class="primary" href="{{ 'lessons/00-setup/'|url }}">Start learning <span>&rarr;</span></a><a class="ghost" href="{{ 'lessons/07-blind-spot/'|url }}">See the finding</a></p>
+        <ul class="stats"><li><b>7</b>lessons</li><li><b>3</b>system calls tested</li><li><b>Free</b>no account</li></ul>
+      </div>
+      <div class="live"><div class="flow" data-flow="apply" data-auto></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="kicker">The path</p>
+      <h2>Seven lessons, in order</h2>
+      {% for part in config.extra.parts %}
+      <div class="part">
+        <h3>{{ part.name }}</h3>
+        <ol class="rows">
+          {% for l in lessons %}{% if loop.index >= part.from and loop.index <= part.to %}
+          {% set n = loop.index %}
+          <li><a href="{{ l.url|url }}" data-lesson="{{ l.url }}">
+            <span class="num">{{ '%02d'|format(n) }}</span>
+            <span class="tile"><img src="{{ ('assets/icons/' ~ ['api','linux','docker','oci','pod','falco','cilium'][n-1] ~ '.svg')|url }}" alt=""></span>
+            <span class="txt"><b>{{ l.title }}</b><small>{{ ['Who does what after you press Enter','Namespaces, capabilities, seccomp and cgroups','Default, privileged and hardened, side by side','Trace the system calls that build a container','Four Pods, two levels, with and without user namespaces','Falco and Tetragon against four harmless probes','Hardening that hid the evidence, and the fix'][n-1] }}</small></span>
+            <span class="go">&rarr;</span>
+          </a></li>
+          {% endif %}{% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Measured, not quoted</p>
+        <h2>The lock worked. The camera went dark.</h2>
+        <p class="lede">We added a seccomp profile and tried three system calls, ten times each. Every attempt was refused. One sensor recorded none of them.</p>
+        <p class="cta"><a class="ghost" href="{{ 'scene/'|url }}">Scroll through it</a></p>
+      </div>
+      <div class="panel">
+        <table><thead><tr><th>10 refused calls</th><th>Tetragon kprobe</th><th>exit tracepoint</th><th>Falco</th></tr></thead>
+        <tbody>{% for c in ['unshare','mount','bpf'] %}<tr><td><code>{{ c }}</code></td><td class="no">0</td><td class="yes">10</td><td class="yes">10</td></tr>{% endfor %}</tbody></table>
+        <p class="note">Kernel 6.1.194, x86_64, seccomp RuntimeDefault. Test yours.</p>
+      </div>
+    </div>
+  </section>
+</main>
+{% else %}
+<div class="shell">
+  <aside class="side">
+    <button class="side-toggle" type="button" data-side>All lessons</button>
+    <div class="side-body">
+      <a class="s-link {{ 'on' if page and page.url == 'lessons/00-setup/' }}" href="{{ 'lessons/00-setup/'|url }}"><span class="num">00</span>Set up</a>
+      {% for part in config.extra.parts %}<p class="s-part">{{ part.name }}</p>
+        {% for l in lessons %}{% if loop.index >= part.from and loop.index <= part.to %}
+        <a class="s-link {{ 'on' if l.active }}" href="{{ l.url|url }}" data-lesson="{{ l.url }}"><span class="num">{{ '%02d'|format(loop.index) }}</span>{{ l.title }}</a>
+        {% endif %}{% endfor %}
+      {% endfor %}
+      <p class="s-part">Reference</p>
+      {% for item in nav %}{% if item.title == 'Reference' %}{% for r in item.children %}<a class="s-link {{ 'on' if r.active }}" href="{{ r.url|url }}">{{ r.title }}</a>{% endfor %}{% endif %}{% endfor %}
+    </div>
+  </aside>
+  <main id="content" class="article">
+    {% if page %}
+    <header class="page-head">
+      <p class="kicker">{{ page.meta.kicker or 'Reference' }}</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.meta.lede %}<p class="lede">{{ page.meta.lede }}</p>{% endif %}
+      {% if page.meta.playground %}<dl class="facts"><div><dt>Playground</dt><dd>{{ page.meta.playground }}</dd></div><div><dt>Tools</dt><dd>{{ page.meta.tools }}</dd></div><div><dt>You will</dt><dd>{{ page.meta.goal }}</dd></div></dl>{% endif %}
+    </header>
+    <div class="prose">{{ page.content }}</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      {% if page.previous_page %}<a href="{{ page.previous_page.url|url }}"><small>Previous</small>{{ page.previous_page.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next_page %}<a class="next" href="{{ page.next_page.url|url }}"><small>Next</small>{{ page.next_page.title }}</a>{% endif %}
+    </nav>
+    {% else %}<h1>Page not found</h1>{% endif %}
+  </main>
+  <aside class="toc">{% if page and page.toc %}<p>On this page</p>{% for t in page.toc %}{% for c in t.children %}<a href="{{ c.url }}">{{ c.title }}</a>{% endfor %}{% if t.level == 2 %}<a href="{{ t.url }}">{{ t.title }}</a>{% endif %}{% endfor %}{% endif %}</aside>
+</div>
+{% endif %}
+
+<footer class="foot"><div class="wrap"><span><b>Koti Vellanki</b> · <a href="https://koti.dev">koti.dev</a> · <a href="https://learnk8s.in">learnk8s.in</a></span><span>Run probes only on systems you own. Logos belong to their owners.</span></div></footer>
+<div class="scrim" data-palette hidden><div class="palette" role="dialog" aria-label="Search"><input type="search" placeholder="Search lessons, commands, words" aria-label="Search"><ul></ul></div></div>
+<script src="{{ 'javascripts/diagrams.js'|url }}"></script>
+<script src="{{ 'javascripts/flow.js'|url }}"></script>
+<script src="{{ 'javascripts/site.js'|url }}"></script>
+</body></html>
