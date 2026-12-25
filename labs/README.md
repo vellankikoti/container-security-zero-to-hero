@@ -14,7 +14,7 @@ cd oci-escape-research && ./labs/preflight.sh
 | [3 What runc does](03-runc-lifecycle.md) | Ubuntu with Docker | yes, in a different VM |
 | [4 Kubernetes isolation](04-kubernetes.md) | Kubernetes | yes, iximuz, kernel 6.1 |
 | [5 Detection: Falco and Tetragon](05-detection.md) | Kubernetes | yes, iximuz, kernel 6.1 |
-| [6 Does hardening blind detection?](06-blocked-attempts.md) | Kubernetes | partly; script and fix not run |
+| [6 Does hardening blind detection?](06-blocked-attempts.md) | Kubernetes | yes, iximuz |
 
 **Rules for shared platforms**
 - Only the harmless probes in these labs, only inside your own playground. No exploit code, no scanning, check the platform's terms.

@@ -88,5 +88,8 @@ blindness, so that half is prior work.
 **Prediction:** `oer-userns-denied-exit` (a `raw_syscalls/sys_exit` policy) counts 10 of 10 refused
 attempts from `oer-open/seccomp-only`.
 
+**Result (measured, second cluster):** prediction held. Refused attempts: exit policy 10, kprobe
+policy 0, Falco 10. Allowed attempts: exit policy 0, kprobe policy 10, Falco 10.
+
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.

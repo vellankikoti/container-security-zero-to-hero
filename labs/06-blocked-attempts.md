@@ -19,14 +19,15 @@ About two minutes. It tries `unshare -U` ten times in two pods that differ only 
 
 Subtract `before` from `after`.
 
-## Measured before (kernel 6.1.194)
+## Measured
 | 10 attempts | Falco | Tetragon kprobe | Tetragon exit tracepoint |
 |---|---|---|---|
-| allowed | 10 | 10 | expect 0 (reports refusals only), **not run** |
-| refused by seccomp | 10 | **0** | predicted 10, **not run** |
+| allowed | 10 | 10 | 0 (it reports refusals only) |
+| refused by seccomp | 10 | **0** | **10** |
 
-The first two columns were measured with the same commands typed by hand; this script has not yet
-run on a cluster. The exit-tracepoint policy has never been loaded.
+From `./labs/blocked-attempts.sh` on a second, fresh cluster (pods on `node-01` and `node-02`).
+The first two columns also matched an earlier run by hand on a kind cluster, kernel 6.1.194.
+Kernel and sensor versions of the second cluster: not yet recorded.
 
 ## Why (read in kernel source, v6.1 `kernel/entry/common.c`)
 A seccomp refusal returns before `trace_sys_enter`, and the syscall function is never called.

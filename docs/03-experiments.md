@@ -41,7 +41,7 @@ from the iximuz cluster are in [notes](../notes/).
 - H1 userns reduces impact for more classes than any other single control. Caveat: for 52881 the advisory names rootless runc, not userns.
 - H2 Restricted does not stop setup-phase bugs.
 - H3 behaviour rules survive exploit variation better than CVE signatures.
-- H4 Tetragon syscall kprobes do not see calls that seccomp rejects, while syscall tracepoints may see some. **Kprobe half confirmed here over repeated trials with seccomp as the only change** ([notes/lab05.md](../notes/lab05.md)). Tracepoint half untested.
+- H4 Tetragon syscall kprobes do not see calls that seccomp rejects, while syscall tracepoints may see some. **Kprobe half confirmed here over repeated trials with seccomp as the only change** ([notes/lab05.md](../notes/lab05.md)). A `sys_exit` tracepoint policy did see refused calls (10 of 10, second cluster).
 
 ## Validating vulnerabilities safely
 Compare version and package changelog, then observe the fix behaviour with upstream's own regression
