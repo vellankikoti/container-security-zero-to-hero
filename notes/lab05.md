@@ -100,5 +100,16 @@ Both pods get `EPERM` for both calls (checked in Docker), from seccomp or from t
 | `sys_exit` tracepoint | 10 | 10 |
 | Falco | 10 | 10 |
 
+### H6 first run (10 calls each, all returned EPERM)
+| Pod / call | kprobe | exit tracepoint | Falco |
+|---|---|---|---|
+| no seccomp / bpf | 10 | 10 | 10 |
+| RuntimeDefault / bpf | 0 | 10 | 10 |
+| RuntimeDefault / mount | 0 | 10 | 10 |
+| no seccomp / mount | **0** | **0** | 10 |
+
+The last row contradicts the prediction, so the mount result is **not yet valid**. It was the first
+batch after the policies were created; agent warm-up is a guess. Rerun needed.
+
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
