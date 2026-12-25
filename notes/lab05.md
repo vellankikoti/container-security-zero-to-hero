@@ -38,5 +38,15 @@ and `symlink`.
 
 **Retest (measured):** the same shell probe against version 2 was counted (`NPOST` 1).
 
+## Falco and Tetragon on the same probes (policy version 2)
+| Probe (unconfined pod) | Falco | Tetragon |
+|---|---|---|
+| open core_pattern for write (refused, EROFS) | alerted | counted |
+| unshare user namespace | alerted | counted |
+| AF_ALG socket | alerted | counted |
+| symlink onto /dev/null | alerted | counted |
+
+Not covered by either test: user namespaces created through `clone`/`clone3`.
+
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.

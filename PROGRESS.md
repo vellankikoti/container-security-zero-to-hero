@@ -13,7 +13,7 @@
 - [x] Week 4: Kubernetes isolation (notes/lab04.md)
 - [ ] Week 5: RBAC and admission
 - [x] Week 6: Falco (notes/lab05.md)
-- [ ] Week 7: Tetragon
+- [x] Week 7: Tetragon (notes/lab05.md); H4 still open
 - [ ] Week 8: Detection quality
 - [ ] Week 9: AWS node boundary
 - [ ] Week 10: Exposure checker
