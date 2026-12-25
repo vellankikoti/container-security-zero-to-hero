@@ -24,3 +24,8 @@ Node runc version: not yet recorded.
 The same kind of Pod with `automountServiceAccountToken: false` ran.
 
 **Not yet tested:** the same Pod on kernel 6.3+; Secret and other tmpfs volumes on 6.1.
+
+## Admission check (measured)
+`kubectl -n oer-restricted run bad --image=busybox:1.36 --dry-run=server -- sleep 60` was refused by
+`restricted:latest` for four reasons: `allowPrivilegeEscalation`, capabilities not dropped,
+`runAsNonRoot` not true, no `seccompProfile`.
