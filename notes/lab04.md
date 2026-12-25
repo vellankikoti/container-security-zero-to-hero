@@ -29,3 +29,6 @@ The same kind of Pod with `automountServiceAccountToken: false` ran.
 `kubectl -n oer-restricted run bad --image=busybox:1.36 --dry-run=server -- sleep 60` was refused by
 `restricted:latest` for four reasons: `allowPrivilegeEscalation`, capabilities not dropped,
 `runAsNonRoot` not true, no `seccompProfile`.
+
+Same command with `"hostUsers": false` added: refused for **three** reasons. The `runAsNonRoot` check
+is skipped, matching the Kubernetes user-namespace documentation.

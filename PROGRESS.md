@@ -10,7 +10,7 @@
 - [ ] Week 1: Linux isolation
 - [ ] Week 2: runc lifecycle
 - [ ] Week 3: CVE analysis
-- [ ] Week 4: Kubernetes isolation
+- [x] Week 4: Kubernetes isolation (notes/lab04.md)
 - [ ] Week 5: RBAC and admission
 - [ ] Week 6: Falco
 - [ ] Week 7: Tetragon
