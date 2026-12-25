@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who saw that? Container security you can watch</title>
+<meta name="description" content="Watch a Pod travel from kubectl to the Linux kernel, harden it, and find out which security sensor went blind.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+  <div id="stage">
+    <header><a class="brand" href="#"><span class="logo"></span>Who saw that?</a>
+      <div><button id="lessonsBtn" class="pill">Lessons</button><button id="theme" class="pill" aria-label="Switch theme">&#9728;</button></div></header>
+    <svg id="map" role="img" aria-label="Map of the cluster and the kernel"></svg>
+    <div id="transport"><button id="prev" aria-label="Previous step">&#9198;</button><button id="play" aria-label="Play">&#9654;</button><button id="next" aria-label="Next step">&#9197;</button>
+      <div id="track"></div><button id="speed">1&times;</button></div>
+  </div>
+  <aside>
+    <div id="term"><div class="bar"><i></i><i></i><i></i><span>Real terminal output</span></div><pre id="termBody"></pre></div>
+    <section id="story" aria-live="polite"></section>
+  </aside>
+</div>
+<div id="menu" hidden></div>
+<div id="sheet" hidden><button id="closeSheet" class="pill">Close</button><h3 id="sheetTitle"></h3><pre id="sheetBody"></pre></div>
+<script src="lessons.js"></script><script src="engine.js"></script>
+</body></html>

@@ -13,4 +13,4 @@ Kernel 6.1.194 unless noted. **Measured** means we ran it. Details are in [notes
 
 One first run after loading a policy recorded nothing in a control. The cause is not established.
 
-**See it:** download [interactive.html](interactive.html) and open it in a browser.
+**See it:** https://vellankikoti.github.io/oci-escape-research/
