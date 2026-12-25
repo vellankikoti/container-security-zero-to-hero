@@ -1,5 +1,11 @@
-# 5. Kubernetes isolation, side by side
-
+---
+title: "Kubernetes isolation, side by side"
+kicker: "Lesson 5 of 7 · Isolation"
+lede: "Four Pods, two security levels, with and without user namespaces."
+playground: "Kubernetes cluster"
+tools: "kubectl"
+goal: "Compare what each Pod really got"
+---
 <div class="story" markdown>Four Pods, the same program. Two security levels, with and without a user namespace. They do not behave the same.</div>
 
 <div class="flow" data-flow="userns"></div>
@@ -53,4 +59,3 @@ kubectl -n oer-restricted run bad --image=busybox:1.36 --overrides='{"spec":{"ho
 
 - [ ] I can say what a user namespace does and does not do
 
-[Next: catch it happening](06-detection.md){ .md-button .md-button--primary }

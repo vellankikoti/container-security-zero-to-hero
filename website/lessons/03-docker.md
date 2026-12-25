@@ -1,5 +1,11 @@
-# 3. Docker, open and locked
-
+---
+title: "Docker, open and locked"
+kicker: "Lesson 3 of 7 · Foundations"
+lede: "The same image three ways: default, privileged and hardened."
+playground: "Ubuntu with Docker"
+tools: "docker"
+goal: "See exactly what --privileged removes"
+---
 <div class="story" markdown>Somebody types <code>--privileged</code> to make an error go away. The error goes away. So do the walls.</div>
 
 <div class="flow" data-flow="docker"></div>
@@ -43,4 +49,3 @@ It tries three harmless actions in five configurations. **Look for** which setti
 - [ ] I know why `--privileged` is not a small change
 - [ ] I ran my own image with the hardened flags and fixed what broke
 
-[Next: watch runc build](04-runc.md){ .md-button .md-button--primary }

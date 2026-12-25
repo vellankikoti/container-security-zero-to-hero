@@ -1,5 +1,7 @@
-# Words
-
+---
+title: "Words"
+lede: "Plain meanings for the terms in these lessons."
+---
 | Word | In plain terms |
 |---|---|
 | system call | how a program asks the kernel for something |

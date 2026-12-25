@@ -1,5 +1,11 @@
-# 2. The four walls
-
+---
+title: "The four walls"
+kicker: "Lesson 2 of 7 · Foundations"
+lede: "Namespaces, capabilities, seccomp and cgroups, one knock at a time."
+playground: "Ubuntu with Docker"
+tools: "unshare, docker"
+goal: "Explain what each wall restricts"
+---
 <div class="story" markdown>A container is a normal Linux process wearing blinkers, with some powers removed, a guard at the door and a ration card. All of them share one kernel.</div>
 
 <div class="flow" data-flow="walls"></div>
@@ -78,4 +84,3 @@ docker run --rm --pids-limit 20 busybox:1.36 sh -c 'cat /sys/fs/cgroup/pids.max'
 
 - [ ] I can explain each wall in one sentence
 
-[Next: Docker, open and locked](03-docker.md){ .md-button .md-button--primary }

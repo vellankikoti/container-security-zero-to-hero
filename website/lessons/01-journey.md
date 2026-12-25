@@ -1,5 +1,11 @@
-# 1. From YAML to a process
-
+---
+title: "From YAML to a process"
+kicker: "Lesson 1 of 7 · Foundations"
+lede: "Follow one Pod from your keyboard to a running process."
+playground: "Kubernetes cluster"
+tools: "kubectl"
+goal: "Name every actor and what it does"
+---
 <div class="story" markdown>You press Enter on <code>kubectl apply</code>. A moment later something is running. Nine different actors worked for you, and only one of them builds walls.</div>
 
 **Watch it first.** Press *Next* and follow the dot.
@@ -40,4 +46,3 @@ kubectl -n oer-open describe pod hostusers | sed -n '/Events/,$p'
 - [ ] I can say what the scheduler does and does not do
 - [ ] I can name the actor that talks to containerd
 
-[Next: the four walls](02-walls.md){ .md-button .md-button--primary }
