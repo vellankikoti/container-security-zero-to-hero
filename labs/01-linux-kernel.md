@@ -1,13 +1,13 @@
 # Lab 1: Linux kernel isolation
 
-**Objective:** see the four building blocks of a container, without Docker for the first two. Run as root.
+**Objective:** see the four building blocks of a container, without Docker for the first two. Steps 1 and 3-5 need root or Docker access; run step 2 as a normal user too.
 
 **Background:** a container is a normal process with a restricted *view* (namespaces), restricted *powers* (capabilities), restricted *system calls* (seccomp) and restricted *resources* (cgroups). All containers share one kernel.
 
 ## 1. Namespaces
 ```bash
-unshare --uts sh -c 'hostname inside-ns; hostname'; hostname
-unshare --pid --fork --mount-proc ps -ef
+sudo unshare --uts sh -c 'hostname inside-ns; hostname'; hostname
+sudo unshare --pid --fork --mount-proc ps -ef
 ```
 **Expected:** `inside-ns`, then your unchanged hostname. The second `ps` shows only itself, as PID 1.
 **Meaning:** same kernel, private view.
