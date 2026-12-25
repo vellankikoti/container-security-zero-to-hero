@@ -25,5 +25,16 @@ Each event produced three alerts, one per Falco pod (`--prefix=true`). The nodes
 kernel, so every agent sees every event; only the agent on the pod's node (`falco-p7p5p`, on
 `k8s-networking-worker`) added pod metadata. Count events once when measuring on this kind of cluster.
 
+## Tetragon, measured
+All four policies loaded and showed `enabled`.
+
+| Probe | Result (policy version 1) |
+|---|---|
+| `: >> core_pattern` from Alpine shell | **missed** (`NPOST` 0) while Falco alerted |
+| `openat` via `syscall(257, ...)` | counted (`NPOST` 1) |
+
+**Inference:** the shell used `open`, which version 1 did not hook. Version 2 adds `open`, `openat2`
+and `symlink`; **not yet retested**.
+
 ## Not yet tested
-Tetragon, latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
+Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.

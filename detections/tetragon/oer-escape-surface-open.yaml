@@ -1,9 +1,29 @@
+# x86_64: sys_open does not exist on arm64.
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicy
 metadata:
   name: oer-escape-surface-open
 spec:
   kprobes:
+  - call: "sys_open"
+    syscall: true
+    args:
+    - index: 0
+      type: "string"
+    - index: 1
+      type: "int"
+    selectors:
+    - matchNamespaces:
+      - namespace: Pid
+        operator: NotIn
+        values: ["host_ns"]
+      matchArgs:
+      - index: 0
+        operator: "Equal"
+        values: ["/proc/sys/kernel/core_pattern", "/proc/sysrq-trigger"]
+      - index: 1
+        operator: "Mask"
+        values: ["1", "2"]
   - call: "sys_openat"
     syscall: true
     args:
@@ -23,3 +43,17 @@ spec:
       - index: 2
         operator: "Mask"
         values: ["1", "2"]
+  - call: "sys_openat2"
+    syscall: true
+    args:
+    - index: 1
+      type: "string"
+    selectors:
+    - matchNamespaces:
+      - namespace: Pid
+        operator: NotIn
+        values: ["host_ns"]
+      matchArgs:
+      - index: 1
+        operator: "Equal"
+        values: ["/proc/sys/kernel/core_pattern", "/proc/sysrq-trigger"]

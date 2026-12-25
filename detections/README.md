@@ -10,7 +10,8 @@
 **Status**
 - Falco: all four rules alerted on live probes in a kind cluster, kernel 6.1; see [notes/lab05.md](../notes/lab05.md).
   Not measured: latency, false-positive rate, `release_agent`.
-- Tetragon 1.8.0: policies **not validated or loaded** (sandbox refused the eBPF load).
+- Tetragon: version 1 policies loaded on kernel 6.1 and **missed** an `open()` of core_pattern (they hooked
+  only `openat`). Version 2 covers more calls and is not yet retested.
 
 **Known gaps**
 - Nothing here detects the setup-phase race itself; these rules watch preconditions and consequences.

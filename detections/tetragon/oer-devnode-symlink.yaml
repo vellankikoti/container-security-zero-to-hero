@@ -1,9 +1,26 @@
+# x86_64: sys_symlink does not exist on arm64.
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicy
 metadata:
   name: oer-devnode-symlink
 spec:
   kprobes:
+  - call: "sys_symlink"
+    syscall: true
+    args:
+    - index: 0
+      type: "string"
+    - index: 1
+      type: "string"
+    selectors:
+    - matchNamespaces:
+      - namespace: Pid
+        operator: NotIn
+        values: ["host_ns"]
+      matchArgs:
+      - index: 1
+        operator: "Equal"
+        values: ["/dev/null", "/dev/console"]
   - call: "sys_symlinkat"
     syscall: true
     args:
