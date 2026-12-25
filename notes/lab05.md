@@ -34,7 +34,9 @@ All four policies loaded and showed `enabled`.
 | `openat` via `syscall(257, ...)` | counted (`NPOST` 1) |
 
 **Inference:** the shell used `open`, which version 1 did not hook. Version 2 adds `open`, `openat2`
-and `symlink`; **not yet retested**.
+and `symlink`.
+
+**Retest (measured):** the same shell probe against version 2 was counted (`NPOST` 1).
 
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.

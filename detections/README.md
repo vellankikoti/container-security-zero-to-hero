@@ -11,7 +11,7 @@
 - Falco: all four rules alerted on live probes in a kind cluster, kernel 6.1; see [notes/lab05.md](../notes/lab05.md).
   Not measured: latency, false-positive rate, `release_agent`.
 - Tetragon: version 1 policies loaded on kernel 6.1 and **missed** an `open()` of core_pattern (they hooked
-  only `openat`). Version 2 covers more calls and is not yet retested.
+  only `openat`). Version 2 was retested on the same probe and counted it.
 
 **Known gaps**
 - Nothing here detects the setup-phase race itself; these rules watch preconditions and consequences.
