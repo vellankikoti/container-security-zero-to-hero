@@ -1,4 +1,4 @@
-# Lab 4: Kubernetes isolation (NOT YET TESTED)
+# Lab 4: Kubernetes isolation (tested on kernel 6.1; see notes/lab04.md)
 
 **Objective:** 2x2 comparison of Pod Security level and user namespaces.
 

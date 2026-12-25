@@ -2,7 +2,7 @@
 
 Defensive research on runc vulnerabilities, Kubernetes isolation and runtime detection.
 
-**Watch it: https://vellankikoti.github.io/oci-escape-research/** (source in [site/](site/)).
+**Watch it: https://vellankikoti.github.io/oci-escape-research/** (source in [website/](website/)).
 Then read the [findings](docs/findings.md) and run the [labs](labs/README.md). The wider schedule is in [PLAN.md](PLAN.md).
 No exploit code. Use only on systems you own.
 
