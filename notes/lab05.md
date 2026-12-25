@@ -69,7 +69,15 @@ Falco's tracepoint on syscall exit still fires. To do: repeat, and try a tracepo
 Control, `oer-open/hostusers`, 10 runs of the same command: 10 / 10 allowed, 10 / 10 Falco
 `res=SUCCESS` alerts, Tetragon `NPOST` 1 to 11.
 
-Open confound: the two pods also differ in UID, capabilities and `NoNewPrivs`, not only seccomp.
+The two pods above also differ in UID, capabilities and `NoNewPrivs`, so a third pod isolates seccomp.
+
+`oer-open/seccomp-only` (UID 0, `CapEff` `...425fb`, `NoNewPrivs` 0, only `seccompProfile: RuntimeDefault`
+added): 10 / 10 refused, 10 / 10 Falco `res=EPERM`, Tetragon `NPOST` 11 to 11.
+
+**Conclusion (measured, this cluster):** the seccomp refusal is what hides the attempt from this
+kprobe policy. **Mechanism (inferred):** seccomp acts before the hooked function is entered.
+**Not shown:** other kernels, other Tetragon hook types, other syscalls. Check existing Tetragon
+documentation and issues before calling this new.
 
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
