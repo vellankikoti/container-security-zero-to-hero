@@ -79,5 +79,14 @@ kprobe policy. **Mechanism (inferred):** seccomp acts before the hooked function
 **Not shown:** other kernels, other Tetragon hook types, other syscalls. Check existing Tetragon
 documentation and issues before calling this new.
 
+## H5: hooking syscall exit (prediction written before the test)
+Linux v6.1 `kernel/entry/common.c`: `syscall_trace_enter` returns before `trace_sys_enter` when seccomp
+refuses; `syscall_exit_work` calls `trace_sys_exit` without checking that entry was traced.
+[Datadog agent PR 63215](https://github.com/DataDog/datadog-agent/pull/63215) reports the entry-side
+blindness, so that half is prior work.
+
+**Prediction:** `oer-userns-denied-exit` (a `raw_syscalls/sys_exit` policy) counts 10 of 10 refused
+attempts from `oer-open/seccomp-only`.
+
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
