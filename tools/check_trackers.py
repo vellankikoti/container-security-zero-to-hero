@@ -35,9 +35,13 @@ def debian(i):
     if t is None:
         return "no record"
     t = html.unescape(re.sub("<[^>]+>", "", re.sub("</t[dh]>", "|", t.replace("</tr>", "\n"))))
-    out = []
+    out, pkg = [], ""
     for line in t.splitlines():
         cells = [c.strip() for c in line.split("|")]
+        if cells[0].endswith("(PTS)"):
+            pkg = cells[0].split()[0]
+        if pkg not in ("runc", "linux"):
+            continue
         for k, cell in enumerate(cells):
             m = re.search(r"(bookworm \(security\)|trixie \(security\)|forky, sid)$", cell)
             if m and len(cells) > k + 2:
