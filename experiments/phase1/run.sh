@@ -43,5 +43,5 @@ strace -f -qq -s 120 -o trace.raw \
   -e trace=clone,clone3,unshare,setns,mount,open_tree,move_mount,mount_setattr,pivot_root,umount2,capset,prctl,seccomp,execve \
   runc run p1-trace >/dev/null 2>&1
 grep -E 'CLONE_NEW|unshare\(|setns\(|pivot_root\(|capset\(|PR_SET_NO_NEW_PRIVS|execve\(|mount\(|move_mount\(|open_tree\(|mount_setattr\(|umount2\(|seccomp\(' trace.raw \
-  | grep -v ENOENT | sed -E "s#$W#<workdir>#g" > "$OUT/03-syscalls.txt"
+  | grep -v ENOENT | sed -E -e "s#$W#<workdir>#g" -e 's#(/sys/fs/cgroup/[a-z_,]+)/[^"]*/p1-trace#\1/<parent>/p1-trace#' > "$OUT/03-syscalls.txt"
 echo "evidence written to $OUT"
