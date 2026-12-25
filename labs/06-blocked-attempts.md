@@ -27,7 +27,16 @@ Subtract `before` from `after`.
 
 From `./labs/blocked-attempts.sh` on a second, fresh cluster (pods on `node-01` and `node-02`).
 The first two columns also matched an earlier run by hand on a kind cluster, kernel 6.1.194.
-Kernel and sensor versions of the second cluster: not yet recorded.
+
+| | first cluster | second cluster |
+|---|---|---|
+| nodes | kind (containers, one kernel) | `cplane-01`, `node-01`, `node-02`, each Ubuntu 24.04.5 |
+| Kubernetes | 1.37.0 | 1.38.0 |
+| containerd | 2.3.4 | 2.4.4 |
+| kernel | 6.1.194 | 6.1.194 |
+| Falco / Tetragon | not recorded | 0.45.2 (chart 9.2.2) / 1.8.0 (chart 1.8.0) |
+
+The kernel is the same in both, so this is not evidence about other kernels.
 
 ## Why (read in kernel source, v6.1 `kernel/entry/common.c`)
 A seccomp refusal returns before `trace_sys_enter`, and the syscall function is never called.
