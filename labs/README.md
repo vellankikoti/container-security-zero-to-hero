@@ -3,7 +3,7 @@
 Run on Killercoda or iximuz Labs playgrounds. Sessions expire, so clone, run, and save your notes each time.
 
 ```bash
-git clone https://github.com/vellankikoti/oci-escape-research.git   # private: use a short-lived, read-only token
+git clone https://github.com/vellankikoti/oci-escape-research.git   # if private: use a short-lived, read-only token
 cd oci-escape-research && ./labs/preflight.sh
 ```
 
