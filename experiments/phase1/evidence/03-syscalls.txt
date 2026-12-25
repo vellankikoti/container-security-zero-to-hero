@@ -1,0 +1,85 @@
+24901 execve("/usr/bin/runc", ["runc", "run", "p1-trace"], 0x7ffc1ba07760 /* 199 vars */) = 0
+24901 seccomp(SECCOMP_SET_MODE_STRICT, 0x1, NULL) = -1 EINVAL (Invalid argument)
+24901 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_TSYNC, NULL) = -1 EFAULT (Bad address)
+24901 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_LOG, NULL) = -1 EFAULT (Bad address)
+24901 seccomp(SECCOMP_GET_ACTION_AVAIL, 0, [SECCOMP_RET_LOG]) = 0
+24901 seccomp(SECCOMP_GET_ACTION_AVAIL, 0, [SECCOMP_RET_KILL_PROCESS]) = 0
+24901 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_SPEC_ALLOW, NULL) = -1 EFAULT (Bad address)
+24901 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_NEW_LISTENER, NULL) = -1 EFAULT (Bad address)
+24901 seccomp(SECCOMP_GET_NOTIF_SIZES, 0, {seccomp_notif=80, seccomp_notif_resp=24, seccomp_data=64}) = 0
+24901 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_TSYNC_ESRCH, NULL) = -1 EFAULT (Bad address)
+24901 open_tree(-9, "/", OPEN_TREE_CLOEXEC) = 8
+24911 execve("/proc/self/fd/6", ["runc", "init"], 0x2aa49baa100 /* 7 vars */) = 0
+24914 unshare(CLONE_NEWNS|CLONE_NEWUTS|CLONE_NEWIPC|CLONE_NEWPID|CLONE_NEWNET) = 0
+24912 unshare(CLONE_FS)                 = 0
+24912 setns(18, CLONE_NEWNS)            = 0
+24915 seccomp(SECCOMP_SET_MODE_STRICT, 0x1, NULL) = -1 EINVAL (Invalid argument)
+24915 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_TSYNC, NULL) = -1 EFAULT (Bad address)
+24915 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_LOG, NULL) = -1 EFAULT (Bad address)
+24915 seccomp(SECCOMP_GET_ACTION_AVAIL, 0, [SECCOMP_RET_LOG]) = 0
+24915 seccomp(SECCOMP_GET_ACTION_AVAIL, 0, [SECCOMP_RET_KILL_PROCESS]) = 0
+24915 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_SPEC_ALLOW, NULL) = -1 EFAULT (Bad address)
+24915 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_NEW_LISTENER, NULL) = -1 EFAULT (Bad address)
+24915 seccomp(SECCOMP_GET_NOTIF_SIZES, 0, {seccomp_notif=80, seccomp_notif_resp=24, seccomp_data=64}) = 0
+24915 seccomp(SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_TSYNC_ESRCH, NULL) = -1 EFAULT (Bad address)
+24915 mount("", "/", 0x3117448a02d6, MS_REC|MS_SLAVE, NULL) = 0
+24915 mount("", "<workdir>/rootfs", 0x3117448a02d8, MS_PRIVATE, NULL) = -1 EINVAL (Invalid argument)
+24915 mount("", "<workdir>", 0x3117448a02da, MS_PRIVATE, NULL) = -1 EINVAL (Invalid argument)
+24915 mount("", "/tmp", 0x3117448a0305, MS_PRIVATE, NULL) = -1 EINVAL (Invalid argument)
+24915 mount("", "/", 0x3117448a030a, MS_PRIVATE, NULL) = 0
+24915 mount("<workdir>/rootfs", "<workdir>/rootfs", 0x3117448a030b, MS_BIND|MS_REC, NULL) = 0
+24915 open_tree(-9, "/", OPEN_TREE_CLOEXEC) = 14
+24915 mount("proc", "/proc/thread-self/fd/16", "proc", 0, NULL) = 0
+24915 mount("tmpfs", "/proc/thread-self/fd/16", "tmpfs", MS_NOSUID|MS_STRICTATIME, "mode=0755,mode=755,size=65536k") = 0
+24915 mount("devpts", "/proc/thread-self/fd/13", "devpts", MS_NOSUID|MS_NOEXEC, "newinstance,ptmxmode=0666,mode=0620,gid=5") = 0
+24915 mount("shm", "/proc/thread-self/fd/13", "tmpfs", MS_NOSUID|MS_NODEV|MS_NOEXEC, "mode=1777,size=65536k") = 0
+24915 mount("mqueue", "/proc/thread-self/fd/13", "mqueue", MS_NOSUID|MS_NODEV|MS_NOEXEC, NULL) = 0
+24915 mount("sysfs", "/proc/thread-self/fd/16", "sysfs", MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC, NULL) = 0
+24915 mount("tmpfs", "/proc/thread-self/fd/17", "tmpfs", MS_NOSUID|MS_NODEV|MS_NOEXEC, "mode=0555,mode=755") = 0
+24915 mount("/sys/fs/cgroup/cpu/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a0f70, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a0fc2, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/cpuacct/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a10a3, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a10f2, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/cpuset/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a11d1, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a1222, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/memory/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a1301, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a1352, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/devices/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a1433, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a1482, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/freezer/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a1563, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a15b2, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/blkio/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a168b, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a16dc, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/pids/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a17b0, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a1802, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("/sys/fs/cgroup/systemd/<parent>/p1-trace", "/proc/thread-self/fd/13", 0x3117448a18e3, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 mount("", "/proc/thread-self/fd/18", 0x3117448a1932, MS_RDONLY|MS_NOSUID|MS_NODEV|MS_NOEXEC|MS_REMOUNT|MS_BIND|MS_REC|MS_RELATIME, NULL) = 0
+24915 pivot_root(".", ".")              = 0
+24915 mount("", ".", 0x3117449bcc02, MS_REC|MS_SLAVE, NULL) = 0
+24915 umount2(".", MNT_DETACH)          = 0
+24915 mount("", "/", 0x3117449bcc20, MS_RDONLY|MS_REMOUNT|MS_BIND, NULL) = 0
+24915 mount("/proc/bus", "/proc/bus", 0x3117449bcc4a, MS_BIND|MS_REC, NULL) = 0
+24915 mount("/proc/bus", "/proc/bus", 0x3117449bcc6a, MS_RDONLY|MS_REMOUNT|MS_BIND, NULL) = 0
+24915 mount("/proc/fs", "/proc/fs", 0x3117449bcc99, MS_BIND|MS_REC, NULL) = 0
+24915 mount("/proc/fs", "/proc/fs", 0x3117449bccb9, MS_RDONLY|MS_REMOUNT|MS_BIND, NULL) = 0
+24915 mount("/proc/irq", "/proc/irq", 0x3117449bccba, MS_BIND|MS_REC, NULL) = 0
+24915 mount("/proc/irq", "/proc/irq", 0x3117449bcd0a, MS_RDONLY|MS_REMOUNT|MS_BIND, NULL) = 0
+24915 mount("/proc/sys", "/proc/sys", 0x3117449bcd3a, MS_BIND|MS_REC, NULL) = 0
+24915 mount("/proc/sys", "/proc/sys", 0x3117449bcd5a, MS_RDONLY|MS_REMOUNT|MS_BIND, NULL) = 0
+24915 mount("tmpfs", "/proc/acpi", "tmpfs", MS_RDONLY, "nr_blocks=1,nr_inodes=1") = 0
+24915 mount("/proc/thread-self/fd/10", "/proc/thread-self/fd/13", 0x3117449bceab, MS_BIND, NULL) = 0
+24915 mount("/proc/thread-self/fd/10", "/proc/thread-self/fd/13", 0x3117449bceac, MS_BIND, NULL) = 0
+24915 mount("/proc/thread-self/fd/18", "/proc/thread-self/fd/13", 0x3117449bcead, MS_BIND, NULL) = 0
+24915 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+24915 capset({version=_LINUX_CAPABILITY_VERSION_3, pid=0}, {effective=1<<CAP_KILL|1<<CAP_NET_BIND_SERVICE|1<<CAP_AUDIT_WRITE, permitted=1<<CAP_KILL|1<<CAP_NET_BIND_SERVICE|1<<CAP_AUDIT_WRITE, inheritable=0}) = 0
+24915 execve("/bin/sh", ["sh", "-c", "id; grep -E \"^(CapEff|NoNewPrivs|Seccomp):\" /proc/self/status; cat /proc/self/uid_map; for n in user pid mnt net uts ipc"...], 0x311744814fa0 /* 3 vars */) = 0
+24923 execve("/bin/id", ["id"], 0x55bb4aec7920 /* 5 vars */) = 0
+24924 execve("/bin/grep", ["grep", "-E", "^(CapEff|NoNewPrivs|Seccomp):", "/proc/self/status"], 0x55bb4aec79b0 /* 5 vars */) = 0
+24925 execve("/bin/cat", ["cat", "/proc/self/uid_map"], 0x55bb4aec7950 /* 5 vars */) = 0
+24926 execve("/bin/readlink", ["readlink", "/proc/self/ns/user"], 0x55bb4aec7a20 /* 5 vars */) = 0
+24927 execve("/bin/readlink", ["readlink", "/proc/self/ns/pid"], 0x55bb4aec7a20 /* 5 vars */) = 0
+24928 execve("/bin/readlink", ["readlink", "/proc/self/ns/mnt"], 0x55bb4aec7a20 /* 5 vars */) = 0
+24929 execve("/bin/readlink", ["readlink", "/proc/self/ns/net"], 0x55bb4aec7a20 /* 5 vars */) = 0
+24930 execve("/bin/readlink", ["readlink", "/proc/self/ns/uts"], 0x55bb4aec7a20 /* 5 vars */) = 0
+24931 execve("/bin/readlink", ["readlink", "/proc/self/ns/ipc"], 0x55bb4aec7a20 /* 5 vars */) = 0
+24932 execve("/bin/readlink", ["readlink", "/proc/self/ns/cgroup"], 0x55bb4aec7a28 /* 5 vars */) = 0

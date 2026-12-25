@@ -1,0 +1,37 @@
+# Behaviour-based rules. Each matches the ATTEMPT (successful or not).
+# Standalone file: no dependency on the default Falco ruleset.
+- rule: OER Write open of kernel escape surface from container
+  desc: core_pattern, sysrq-trigger or cgroup release_agent opened for writing inside a container
+  condition: >
+    evt.type in (open, openat, openat2) and evt.is_open_write=true
+    and container.id != host
+    and (fd.name in (/proc/sys/kernel/core_pattern, /proc/sysrq-trigger)
+         or fd.name endswith /release_agent
+         or evt.arg.name in (/proc/sys/kernel/core_pattern, /proc/sysrq-trigger))
+  output: "escape surface write open (file=%fd.name arg=%evt.arg.name res=%evt.res proc=%proc.name cmd=%proc.cmdline cid=%container.id)"
+  priority: CRITICAL
+
+- rule: OER Symlink involving dev null or console in container
+  desc: A container replaces or aliases /dev/null or /dev/console (mount-race precondition)
+  condition: >
+    evt.type in (symlink, symlinkat)
+    and container.id != host
+    and (evt.arg.linkpath in (/dev/null, /dev/console))
+  output: "dev node symlinked (target=%evt.arg.target link=%evt.arg.linkpath res=%evt.res cmd=%proc.cmdline cid=%container.id)"
+  priority: WARNING
+
+- rule: OER User namespace creation from container
+  desc: unshare with CLONE_NEWUSER from inside a container, including blocked attempts
+  condition: >
+    evt.type=unshare and container.id != host
+    and evt.arg.flags contains CLONE_NEWUSER
+  output: "userns unshare (res=%evt.res cmd=%proc.cmdline cid=%container.id)"
+  priority: WARNING
+
+- rule: OER AF_ALG socket from container
+  desc: AF_ALG use from a container (attack surface of CVE-2026-31431)
+  condition: >
+    evt.type=socket and container.id != host
+    and evt.arg.domain contains AF_ALG
+  output: "AF_ALG socket (res=%evt.res proc=%proc.name cmd=%proc.cmdline cid=%container.id)"
+  priority: NOTICE

@@ -1,0 +1,12 @@
+uid=0(root) gid=0(root)
+CapEff:	0000000020000420
+NoNewPrivs:	1
+Seccomp:	0
+         0     100000      65536
+user=user:[4026532301]
+pid=pid:[4026532306]
+mnt=mnt:[4026532302]
+net=net:[4026532307]
+uts=uts:[4026532303]
+ipc=ipc:[4026532304]
+cgroup=cgroup:[4026531835]

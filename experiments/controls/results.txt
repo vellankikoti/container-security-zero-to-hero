@@ -1,0 +1,29 @@
+2026-12-25T09:45:22Z
+6.18.44-fc-v5705
+docker 29.10.2
+python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+## default  (docker run )
+uid=0 CapEff=00000000a80425fb NoNewPrivs=0 Seccomp=2
+core_pattern_write_open=denied:EROFS
+af_alg_socket=denied:EPERM
+unshare_userns=denied:EPERM
+## hardened  (docker run --user 10001 --cap-drop ALL --security-opt no-new-privileges --read-only)
+uid=10001 CapEff=0000000000000000 NoNewPrivs=1 Seccomp=2
+core_pattern_write_open=denied:EACCES
+af_alg_socket=denied:EPERM
+unshare_userns=denied:EPERM
+## hardened-seccomp-off  (docker run --user 10001 --cap-drop ALL --security-opt no-new-privileges --read-only --security-opt seccomp=unconfined)
+uid=10001 CapEff=0000000000000000 NoNewPrivs=1 Seccomp=0
+core_pattern_write_open=denied:EACCES
+af_alg_socket=denied:EAFNOSUPPORT
+unshare_userns=allowed
+## default-seccomp-off  (docker run --security-opt seccomp=unconfined)
+uid=0 CapEff=00000000a80425fb NoNewPrivs=0 Seccomp=0
+core_pattern_write_open=denied:EROFS
+af_alg_socket=denied:EAFNOSUPPORT
+unshare_userns=allowed
+## default-sys-admin  (docker run --cap-add SYS_ADMIN)
+uid=0 CapEff=00000000a82425fb NoNewPrivs=0 Seccomp=2
+core_pattern_write_open=denied:EROFS
+af_alg_socket=denied:EPERM
+unshare_userns=allowed

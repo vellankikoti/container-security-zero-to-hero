@@ -1,0 +1,48 @@
+# 2x2 comparison. UNTESTED on a cluster. Image tag should be pinned by digest for publication.
+apiVersion: v1
+kind: Namespace
+metadata: {name: oer-open, labels: {pod-security.kubernetes.io/enforce: privileged}}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: oer-restricted, labels: {pod-security.kubernetes.io/enforce: restricted}}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: hostusers, namespace: oer-open}
+spec:
+  automountServiceAccountToken: false
+  containers: [{name: c, image: "python:3.13-alpine", command: ["sleep", "3600"]}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: userns, namespace: oer-open}
+spec:
+  hostUsers: false
+  automountServiceAccountToken: false
+  containers: [{name: c, image: "python:3.13-alpine", command: ["sleep", "3600"]}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: hostusers, namespace: oer-restricted}
+spec:
+  automountServiceAccountToken: false
+  securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+  containers:
+  - name: c
+    image: python:3.13-alpine
+    command: ["sleep", "3600"]
+    securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: userns, namespace: oer-restricted}
+spec:
+  hostUsers: false
+  automountServiceAccountToken: false
+  securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+  containers:
+  - name: c
+    image: python:3.13-alpine
+    command: ["sleep", "3600"]
+    securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}

@@ -1,0 +1,11 @@
+### core_pattern-open  start=09:44:09.042405655
+sh: can't create /proc/sys/kernel/core_pattern: Read-only file system
+### devnull-symlink  start=09:44:11.291418491
+### userns-default-seccomp  start=09:44:13.539077825
+unshare: unshare(0x10000000): Operation not permitted
+### userns-unconfined  start=09:44:15.829127909
+### afalg  start=09:44:18.042782738
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import socket; socket.socket(socket.AF_ALG, socket.SOCK_SEQPACKET, 0); print("AF_ALG socket created")
+### negative-control  start=09:44:20.505491108
