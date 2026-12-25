@@ -1,5 +1,11 @@
-# 4. Watch runc build the walls
-
+---
+title: "Watch runc build the walls"
+kicker: "Lesson 4 of 7 · Isolation"
+lede: "Trace the small program that builds every container."
+playground: "Ubuntu with Docker"
+tools: "runc, strace"
+goal: "Explain why setup order matters"
+---
 <div class="story" markdown>Docker and Kubernetes both end at the same small program. It runs for a blink, and the order in which it works explains a family of vulnerabilities.</div>
 
 <div class="flow" data-flow="runc"></div>
@@ -43,4 +49,3 @@ docker run --rm busybox:1.36 sh -c 'ls -l /proc/kcore /proc/keys'
 
 - [ ] I can explain why the order matters
 
-[Next: Kubernetes isolation](05-kubernetes.md){ .md-button .md-button--primary }

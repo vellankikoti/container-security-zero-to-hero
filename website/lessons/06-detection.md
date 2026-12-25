@@ -1,5 +1,11 @@
-# 6. Catch it happening
-
+---
+title: "Catch it happening"
+kicker: "Lesson 6 of 7 · Detection"
+lede: "Knock on the walls while Falco and Tetragon listen."
+playground: "Kubernetes cluster"
+tools: "kubectl, helm"
+goal: "Turn four actions into alerts"
+---
 <div class="story" markdown>Walls are good. A camera is how you learn that somebody is pushing on them.</div>
 
 <div class="flow" data-flow="detect"></div>
@@ -53,4 +59,3 @@ kubectl -n falco logs -l app.kubernetes.io/name=falco -c falco --since=15s | gre
 - [ ] I saw each probe in Falco
 - [ ] I can explain the miss
 
-[Next: the blind spot](07-blind-spot.md){ .md-button .md-button--primary }

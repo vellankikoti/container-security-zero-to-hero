@@ -1,5 +1,7 @@
-# Findings
-
+---
+title: "Findings"
+lede: "What we measured, and where each result stops."
+---
 Kernel 6.1.194 unless noted. **Measured** means we ran it.
 
 | Finding | Limit |

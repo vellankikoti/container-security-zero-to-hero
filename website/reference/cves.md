@@ -1,5 +1,7 @@
-# Known vulnerabilities
-
+---
+title: "Known vulnerabilities"
+lede: "The runc and kernel issues behind these lessons."
+---
 Checked 2026-12-25. Always confirm against your distribution, which may backport fixes.
 
 | CVE | Where | One line | Fixed upstream |

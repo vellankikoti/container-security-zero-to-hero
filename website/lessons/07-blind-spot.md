@@ -1,5 +1,11 @@
-# 7. The blind spot
-
+---
+title: "The blind spot"
+kicker: "Lesson 7 of 7 · Detection"
+lede: "Harden a Pod and discover that one sensor stopped hearing."
+playground: "Kubernetes cluster"
+tools: "kubectl, helm"
+goal: "Find the blind spot and close it"
+---
 <div class="story" markdown>You add seccomp. The attack is refused. You open your sensor to admire the evidence. It shows zero.</div>
 
 [Open the scroll-driven scene](../scene/index.html){ .md-button .md-button--primary } Scroll to move one system call through the kernel.

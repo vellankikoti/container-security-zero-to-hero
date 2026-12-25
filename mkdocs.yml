@@ -1,44 +1,39 @@
-site_name: Container Security, Zero to Hero
+site_name: Container Security Explorer
 site_url: https://vellankikoti.github.io/oci-escape-research/
-site_description: Learn Linux, Docker, Kubernetes and runtime detection by watching it, then doing it.
+site_description: Watch how containers are walled in, then test the walls and the alarms yourself.
 repo_url: https://github.com/vellankikoti/oci-escape-research
-repo_name: oci-escape-research
 docs_dir: website
 site_dir: _site
-theme:
-  name: material
-  logo: assets/icons/kubernetes.svg
-  favicon: assets/icons/kubernetes.svg
-  font: {text: Inter, code: JetBrains Mono}
-  palette:
-    - {media: "(prefers-color-scheme: light)", scheme: default, primary: white, accent: blue, toggle: {icon: material/weather-night, name: Dark mode}}
-    - {media: "(prefers-color-scheme: dark)", scheme: slate, primary: black, accent: blue, toggle: {icon: material/weather-sunny, name: Light mode}}
-  features: [navigation.tabs, navigation.footer, navigation.top, navigation.tracking, content.code.copy, content.tabs.link, search.suggest, search.highlight]
-  icon: {repo: fontawesome/brands/github}
-extra_css: [stylesheets/site.css]
-extra_javascript: [javascripts/diagrams.js, javascripts/flow.js]
+theme: {name: null, custom_dir: theme, static_templates: [404.html]}
+extra:
+  parts:
+    - {name: Foundations, from: 1, to: 3}
+    - {name: Isolation, from: 4, to: 5}
+    - {name: Detection, from: 6, to: 7}
+exclude_docs: |
+  NOTICE.md
 markdown_extensions:
   - admonition
   - attr_list
   - md_in_html
   - tables
   - pymdownx.details
+  - pymdownx.highlight: {use_pygments: false}
   - pymdownx.superfences
-  - pymdownx.tasklist: {custom_checkbox: true}
-  - pymdownx.tabbed: {alternate_style: true}
-  - toc: {permalink: true}
+  - pymdownx.tasklist
+  - toc
 plugins: [search]
 nav:
   - Home: index.md
   - Set up: lessons/00-setup.md
   - Lessons:
-      - "1. From YAML to a process": lessons/01-journey.md
-      - "2. The four walls": lessons/02-walls.md
-      - "3. Docker, open and locked": lessons/03-docker.md
-      - "4. Watch runc build": lessons/04-runc.md
-      - "5. Kubernetes isolation": lessons/05-kubernetes.md
-      - "6. Catch it happening": lessons/06-detection.md
-      - "7. The blind spot": lessons/07-blind-spot.md
+      - From YAML to a process: lessons/01-journey.md
+      - The four walls: lessons/02-walls.md
+      - Docker, open and locked: lessons/03-docker.md
+      - Watch runc build: lessons/04-runc.md
+      - Kubernetes isolation: lessons/05-kubernetes.md
+      - Catch it happening: lessons/06-detection.md
+      - The blind spot: lessons/07-blind-spot.md
   - Reference:
       - Findings: reference/findings.md
       - Known vulnerabilities: reference/cves.md

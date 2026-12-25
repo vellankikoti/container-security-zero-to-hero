@@ -1,5 +1,11 @@
-# Set up your playground
-
+---
+title: "Set up your playground"
+kicker: "Before you start"
+lede: "A disposable playground, the lab files and a notebook."
+playground: "iximuz Labs or Killercoda"
+tools: "git, bash"
+goal: "Have a machine you can safely break"
+---
 <div class="story" markdown>You would not learn to drive on your own furniture. We break things somewhere disposable.</div>
 
 **You need:** a browser and a playground on [iximuz Labs](https://labs.iximuz.com) or [Killercoda](https://killercoda.com).
@@ -44,4 +50,3 @@ Your results depend on the kernel and versions. Write them down before anything 
 ??? tip "The playground expired"
     Nothing on it mattered. Start a new one and repeat steps 1 and 2. Copy your notes out before closing.
 
-[Next: from YAML to a process](01-journey.md){ .md-button .md-button--primary }
