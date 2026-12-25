@@ -12,7 +12,7 @@
 - [ ] Week 3: CVE analysis
 - [x] Week 4: Kubernetes isolation (notes/lab04.md)
 - [ ] Week 5: RBAC and admission
-- [ ] Week 6: Falco
+- [x] Week 6: Falco (notes/lab05.md)
 - [ ] Week 7: Tetragon
 - [ ] Week 8: Detection quality
 - [ ] Week 9: AWS node boundary

@@ -9,6 +9,9 @@ Falco and chart versions: not yet recorded.
 | open `core_pattern` for write | refused (EROFS); **alerted**, `res=EROFS` |
 | `unshare -U true` | succeeded; **alerted**, `res=SUCCESS` |
 | `cat /etc/shadow` (built-in rule, control) | alerted |
+| AF_ALG socket | succeeded; **alerted** |
+| `ln -sf /tmp/x /dev/null` | succeeded; **alerted** |
+| negative control (normal file, normal symlink, read `core_pattern`) | 0 alerts from our rules |
 
 Alerts carried pod name, namespace and image.
 
@@ -17,5 +20,10 @@ Alerts carried pod name, namespace and image.
   volume path at startup. Likely a false positive from the deployment itself.
 - First reading of "no alert" was a mistake: the search used the rule name, which text output omits.
 
+## Methodology finding: kind triples alert counts
+Each event produced three alerts, one per Falco pod (`--prefix=true`). The nodes are containers on one
+kernel, so every agent sees every event; only the agent on the pod's node (`falco-p7p5p`, on
+`k8s-networking-worker`) added pod metadata. Count events once when measuring on this kind of cluster.
+
 ## Not yet tested
-`/dev/null` symlink, AF_ALG, negative control, Tetragon, latency, false-positive rate.
+Tetragon, latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
