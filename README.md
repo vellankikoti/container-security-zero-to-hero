@@ -1,6 +1,8 @@
 # oci-escape-research
 
 Defensive research on runc vulnerabilities, Kubernetes isolation and runtime detection.
+
+Start with [PLAN.md](PLAN.md), then [labs/](labs/README.md).
 No exploit code. Use only on systems you own.
 
 | Path | Contents | Status |
