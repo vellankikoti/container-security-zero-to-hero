@@ -1,0 +1,20 @@
+# Lab 4 notes: Kubernetes isolation, 2x2
+
+**Where:** iximuz Labs, 3-node kind cluster, Kubernetes 1.37.0, node containerd 2.3.4, kernel 6.1.194.
+Node runc version: not yet recorded.
+
+## Measured (`manifests/probe.sh`)
+| Pod | UID | CapEff | NoNewPrivs | Seccomp | uid_map | create userns |
+|---|---|---|---|---|---|---|
+| open / hostUsers true | 0 | `00000000a80425fb` | 0 | 0 | `0 0 4294967295` | allowed |
+| open / hostUsers false | 0 | `00000000a80425fb` | 0 | 0 | `0 3827630080 65536` | allowed |
+| restricted / hostUsers true | 10001 | `0` | 1 | 2 | `0 0 4294967295` | denied |
+| restricted / hostUsers false | 10001 | `0` | 1 | 2 | `0 3306553344 65536` | denied |
+
+## Observations
+- The default Pod has **no seccomp filter**, unlike the default Docker container in lab 2.
+- User-namespace Pods **ran on kernel 6.1**, although the docs say about 6.3 is needed in practice.
+
+## Hypothesis, not yet tested
+These Pods set `automountServiceAccountToken: false`, so they mount no tmpfs-backed volume.
+tmpfs idmap mounts arrived in Linux 6.3, so a `hostUsers: false` Pod with a token should fail here.
