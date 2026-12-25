@@ -48,11 +48,14 @@ One syscall, one kernel. The exit policy has no access to arguments, so it repor
 
 **Done when:** you have filled both "not run" cells and can explain the result to a colleague.
 
-## Step 3: mount and bpf (NOT YET RUN on a cluster)
+## Step 3: mount and bpf
 ```bash
 ./labs/setup-detection.sh      # fresh playground only
 ./labs/mount-bpf.sh
 ```
 Both pods are refused with `EPERM`: one by seccomp, one by the kernel's capability check.
-The prediction is in [notes/lab05.md](../notes/lab05.md). If a line shows all zeros, check the
-policies are `enabled` before believing it.
+**Measured:** without seccomp both sensors and both policies record 10 of 10; with seccomp the kprobe
+records 0 while the exit tracepoint and Falco record 10. Numbers in [notes/lab05.md](../notes/lab05.md).
+
+**Run it twice.** Our first batch after creating the policies recorded nothing for `mount` in the
+control pod; the second run did. Discard the first run after loading a policy.
