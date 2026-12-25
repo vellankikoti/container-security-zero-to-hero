@@ -15,6 +15,12 @@ Node runc version: not yet recorded.
 - The default Pod has **no seccomp filter**, unlike the default Docker container in lab 2.
 - User-namespace Pods **ran on kernel 6.1**, although the docs say about 6.3 is needed in practice.
 
-## Hypothesis, not yet tested
-These Pods set `automountServiceAccountToken: false`, so they mount no tmpfs-backed volume.
-tmpfs idmap mounts arrived in Linux 6.3, so a `hostUsers: false` Pod with a token should fail here.
+## Hypothesis tested: tokens and old kernels
+**Prediction:** a `hostUsers: false` Pod that mounts the service account token fails on kernel 6.1.
+
+**Test:** `kubectl -n oer-open run userns-token --image=python:3.13-alpine --overrides='{"spec":{"hostUsers":false}}' -- sleep 3600`
+
+**Result (measured):** `RunContainerError`: `failed to set MOUNT_ATTR_IDMAP on .../kubernetes.io~projected/kube-api-access-...: invalid argument`.
+The same kind of Pod with `automountServiceAccountToken: false` ran.
+
+**Not yet tested:** the same Pod on kernel 6.3+; Secret and other tmpfs volumes on 6.1.
