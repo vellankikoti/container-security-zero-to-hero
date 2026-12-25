@@ -1,21 +1,23 @@
-# oci-escape-research
+# Container Security, Zero to Hero
 
-Defensive research on runc vulnerabilities, Kubernetes isolation and runtime detection.
+Watch how a container is walled in, push on the walls yourself, then find out which alarm heard you.
 
-**Watch it: https://vellankikoti.github.io/oci-escape-research/** (source in [website/](website/)).
-Then read the [findings](docs/findings.md) and run the [labs](labs/README.md). The wider schedule is in [PLAN.md](PLAN.md).
-No exploit code. Use only on systems you own.
+## [Start learning →](https://vellankikoti.github.io/container-security-zero-to-hero/)
 
-| Path | Contents | Status |
-|---|---|---|
-| docs/00-phase0-cve-matrix.md | CVE matrix | checked against advisories, CVE records, NVD, Red Hat, Debian |
-| docs/01-runbook.md | Phase 0 and 1 steps | |
-| docs/02-architecture.md | lifecycle and trust boundaries | |
-| docs/03-experiments.md | design, findings, hypotheses | |
-| docs/04-lab-setup.md | macOS, Ubuntu VM, EC2 | untested |
-| experiments/ | Phase 1 trace, control matrix | **run, evidence committed** |
-| manifests/ | Kubernetes 2x2 | untested |
-| detections/ | Falco, Tetragon | Falco syntax-checked only |
-| blog/ | draft | draft |
+Seven lessons, in order. Begin with [set up](https://vellankikoti.github.io/container-security-zero-to-hero/lessons/00-setup/).
 
-No license chosen yet.
+```bash
+git clone https://github.com/vellankikoti/container-security-zero-to-hero.git
+cd container-security-zero-to-hero
+./labs/preflight.sh
+```
+
+## What is where
+
+| Folder | What is in it |
+|---|---|
+| [website/](website/) | the lessons and the site design |
+| [labs/](labs/) | everything you run: scripts, manifests, detection rules |
+| [research/](research/) | findings, notes, CVE matrix and evidence |
+
+Run these only on machines you own or disposable playgrounds. There is no exploit code.

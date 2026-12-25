@@ -1,27 +1,14 @@
-# Labs, in order
+# Labs
 
-Run on Killercoda or iximuz Labs playgrounds. Sessions expire, so clone, run, and save your notes each time.
+Run every command from the top folder of the repository. The [lessons](https://vellankikoti.github.io/container-security-zero-to-hero/) say when and why.
 
-```bash
-git clone https://github.com/vellankikoti/oci-escape-research.git
-cd oci-escape-research && ./labs/preflight.sh
-```
+| Lesson | You run |
+|---|---|
+| Set up | `./labs/preflight.sh` |
+| 1 and 5 | `labs/manifests/` |
+| 3 | `./labs/docker-controls/run.sh` |
+| 4 | `sudo ./labs/runc-trace/run.sh` |
+| 6 | `./labs/setup-detection.sh` |
+| 7 | `./labs/blocked-attempts.sh`, then `./labs/mount-bpf.sh` |
 
-| Lab | Playground | Tested by the author? |
-|---|---|---|
-| [1 Linux kernel isolation](01-linux-kernel.md) | Ubuntu | yes, in a different VM |
-| [2 Docker security](02-docker.md) | Ubuntu with Docker | yes, in a different VM |
-| [3 What runc does](03-runc-lifecycle.md) | Ubuntu with Docker | yes, in a different VM |
-| [4 Kubernetes isolation](04-kubernetes.md) | Kubernetes | yes, iximuz, kernel 6.1 |
-| [5 Detection: Falco and Tetragon](05-detection.md) | Kubernetes | yes, iximuz, kernel 6.1 |
-| [6 Does hardening blind detection?](06-blocked-attempts.md) | Kubernetes | yes, iximuz |
-
-**Rules for shared platforms**
-- Only the harmless probes in these labs, only inside your own playground. No exploit code, no scanning, check the platform's terms.
-- Never put a long-lived token or real credential into a playground. A GitHub fine-grained token limited to this repo, read-only, expiring in a day, is enough to clone.
-
-**For every lab, write `notes/labNN.md`:** date, `preflight.sh` output, commands run, actual output, what differed from "Expected", and why you think so.
-
-## Playground expired?
-Nothing on it matters: results live in `notes/`. Clone again, run `./labs/preflight.sh`, then for
-labs 5 and 6 run `./labs/setup-detection.sh`.
+Detection rules are in [detections/](detections/). Both `run.sh` scripts overwrite the saved results beside them.

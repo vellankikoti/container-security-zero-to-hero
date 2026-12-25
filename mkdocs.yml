@@ -1,10 +1,10 @@
-site_name: Container Security Explorer
-site_url: https://vellankikoti.github.io/oci-escape-research/
+site_name: Container Security, Zero to Hero
+site_url: https://vellankikoti.github.io/container-security-zero-to-hero/
 site_description: Watch how containers are walled in, then test the walls and the alarms yourself.
-repo_url: https://github.com/vellankikoti/oci-escape-research
-docs_dir: website
+repo_url: https://github.com/vellankikoti/container-security-zero-to-hero
+docs_dir: website/content
 site_dir: _site
-theme: {name: null, custom_dir: theme, static_templates: [404.html]}
+theme: {name: null, custom_dir: website/theme, static_templates: [404.html]}
 extra:
   parts:
     - {name: Foundations, from: 1, to: 3}

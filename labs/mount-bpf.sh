@@ -3,9 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 helm upgrade falco falcosecurity/falco --version 9.2.2 -n falco --reuse-values \
-  --set-file 'customRules.mb\.yaml=detections/falco/mount_bpf_rules.yaml' >/dev/null
+  --set-file 'customRules.mb\.yaml=labs/detections/falco/mount_bpf_rules.yaml' >/dev/null
 kubectl -n falco rollout status ds/falco --timeout=300s
-kubectl apply -f detections/tetragon/mount-bpf/
+kubectl apply -f labs/detections/tetragon/mount-bpf/
 sleep 30
 echo "--- policies (must say enabled)"
 kubectl -n kube-system exec ds/tetragon -c tetragon -- tetra tracingpolicy list | grep oer-mb
