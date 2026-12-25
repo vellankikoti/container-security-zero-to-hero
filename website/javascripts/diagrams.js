@@ -1,7 +1,7 @@
 // nodes: [icon, label, x, y]. zones: [label, x, y, w, h]. steps: [from, to, title, text, refused?]
 const FLOWS = {
   apply: { title: 'From kubectl apply to a process', height: 610,
-    zones: [['Control plane', 170, 14, 536, 202], ['Worker node', 14, 226, 692, 370]],
+    zones: [['Control plane', 170, 14, 536, 202, true], ['Worker node', 14, 226, 692, 370]],
     nodes: { you: ['user', 'You', 80, 100], api: ['api', 'API server', 260, 100], etcd: ['etcd', 'etcd', 440, 100], sched: ['sched', 'Scheduler', 620, 100],
       kubelet: ['kubelet', 'kubelet', 260, 310], cd: ['containerd', 'containerd', 80, 310], runc: ['oci', 'runc', 80, 490], pod: ['pod', 'Your process', 300, 490], kernel: ['linux', 'Linux kernel', 560, 490] },
     steps: [
