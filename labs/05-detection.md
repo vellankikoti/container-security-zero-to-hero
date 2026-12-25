@@ -1,4 +1,4 @@
-# Lab 5: detection with Falco and Tetragon (NOT YET TESTED)
+# Lab 5: detection with Falco and Tetragon (Falco partly tested; Tetragon not tested)
 
 **Objective:** find out which harmless probes each tool sees. Needs Helm and a kernel that allows eBPF.
 Do one tool at a time. Run lab 4's `kubectl apply` first.
@@ -30,7 +30,9 @@ kubectl delete pod -n oer-open hostusers          # its /dev/null is now broken
 ```
 ## Read results
 ```bash
-kubectl -n falco logs ds/falco -c falco | grep OER
+# Falco's text output shows each rule's message, not its name, so search for the messages
+kubectl -n falco logs -l app.kubernetes.io/name=falco -c falco --tail=-1 |
+  grep -E 'escape surface|dev node symlinked|userns unshare|AF_ALG socket'
 kubectl -n kube-system logs ds/tetragon -c export-stdout | grep oer-
 ```
 On a multi-node cluster, `logs ds/...` shows one pod only; check the pod on the node running the probe.
