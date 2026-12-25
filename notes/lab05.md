@@ -66,7 +66,10 @@ Falco's tracepoint on syscall exit still fires. To do: repeat, and try a tracepo
 | Falco alerts with `res=EPERM` | 10 / 10 (`falco-p7p5p`) |
 | Tetragon `oer-userns-unshare` `NPOST` | 1 before, 1 after: 0 / 10 (`tetragon-qhg9l`) |
 
-Control with allowed attempts: pending.
+Control, `oer-open/hostusers`, 10 runs of the same command: 10 / 10 allowed, 10 / 10 Falco
+`res=SUCCESS` alerts, Tetragon `NPOST` 1 to 11.
+
+Open confound: the two pods also differ in UID, capabilities and `NoNewPrivs`, not only seccomp.
 
 ## Not yet tested
 Latency, false-positive rate, the `release_agent` path, a cluster with separate kernels.
