@@ -10,3 +10,4 @@ for t in docker runc containerd strace python3 kubectl helm; do
 command -v runc >/dev/null && runc --version | head -1
 command -v containerd >/dev/null && containerd --version
 command -v kubectl >/dev/null && kubectl get nodes -o wide 2>/dev/null
+exit 0   # a missing optional tool is not a failure
