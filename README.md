@@ -5,7 +5,7 @@ No exploit code. Use only on systems you own.
 
 | Path | Contents | Status |
 |---|---|---|
-| docs/00-phase0-cve-matrix.md | CVE matrix | verified except NVD/Debian/Red Hat |
+| docs/00-phase0-cve-matrix.md | CVE matrix | checked against advisories, CVE records, NVD, Red Hat, Debian |
 | docs/01-runbook.md | Phase 0 and 1 steps | |
 | docs/02-architecture.md | lifecycle and trust boundaries | |
 | docs/03-experiments.md | design, findings, hypotheses | |

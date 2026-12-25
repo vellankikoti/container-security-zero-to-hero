@@ -17,7 +17,7 @@
 5. **Interpret:** a newer advisory than the last row means the matrix is stale.
 6. **Troubleshoot:** a brand-new CVE can 404 in cvelistV5 (CVE-2026-151720 did on 2026-12-25).
 7. **Record:** date checked, source URL, disagreements.
-8. **Done when:** NVD and your distro tracker are checked for every row. **Status: partial** (NVD, Debian, Red Hat outstanding).
+8. **Done when:** NVD and your distro tracker are checked for every row. **Status: done** for the listed CVEs (CVE-2026-151720 has no NVD, Red Hat or Debian record yet). Rerun with `python3 tools/check_trackers.py`.
 
 ## Phase 1: observe the container lifecycle
 
